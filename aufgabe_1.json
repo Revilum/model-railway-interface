@@ -1,0 +1,2545 @@
+[
+  {
+    "id": "Interface",
+    "label": "Interface",
+    "actions": [
+      {
+        "type": "during",
+        "isImmediate": true,
+        "action": "sleepT = 1000.0"
+      },
+      {
+        "type": "during",
+        "isImmediate": true,
+        "action": "_pre_contacts[47][1][1] = _reg_contacts[47][1][1]; _pre_contacts[47][1][0] = _reg_contacts[47][1][0]; _pre_contacts[47][0][1] = _reg_contacts[47][0][1]; _pre_contacts[47][0][0] = _reg_contacts[47][0][0]; _pre_contacts[46][1][1] = _reg_contacts[46][1][1]; _pre_contacts[46][1][0] = _reg_contacts[46][1][0]; _pre_contacts[46][0][1] = _reg_contacts[46][0][1]; _pre_contacts[46][0][0] = _reg_contacts[46][0][0]; _pre_contacts[45][1][1] = _reg_contacts[45][1][1]; _pre_contacts[45][1][0] = _reg_contacts[45][1][0]; _pre_contacts[45][0][1] = _reg_contacts[45][0][1]; _pre_contacts[45][0][0] = _reg_contacts[45][0][0]; _pre_contacts[44][1][1] = _reg_contacts[44][1][1]; _pre_contacts[44][1][0] = _reg_contacts[44][1][0]; _pre_contacts[44][0][1] = _reg_contacts[44][0][1]; _pre_contacts[44][0][0] = _reg_contacts[44][0][0]; _pre_contacts[43][1][1] = _reg_contacts[43][1][1]; _pre_contacts[43][1][0] = _reg_contacts[43][1][0]; _pre_contacts[43][0][1] = _reg_contacts[43][0][1]; _pre_contacts[43][0][0] = _reg_contacts[43][0][0]; _pre_contacts[42][1][1] = _reg_contacts[42][1][1]; _pre_contacts[42][1][0] = _reg_contacts[42][1][0]; _pre_contacts[42][0][1] = _reg_contacts[42][0][1]; _pre_contacts[42][0][0] = _reg_contacts[42][0][0]; _pre_contacts[41][1][1] = _reg_contacts[41][1][1]; _pre_contacts[41][1][0] = _reg_contacts[41][1][0]; _pre_contacts[41][0][1] = _reg_contacts[41][0][1]; _pre_contacts[41][0][0] = _reg_contacts[41][0][0]; _pre_contacts[40][1][1] = _reg_contacts[40][1][1]; _pre_contacts[40][1][0] = _reg_contacts[40][1][0]; _pre_contacts[40][0][1] = _reg_contacts[40][0][1]; _pre_contacts[40][0][0] = _reg_contacts[40][0][0]; _pre_contacts[39][1][1] = _reg_contacts[39][1][1]; _pre_contacts[39][1][0] = _reg_contacts[39][1][0]; _pre_contacts[39][0][1] = _reg_contacts[39][0][1]; _pre_contacts[39][0][0] = _reg_contacts[39][0][0]; _pre_contacts[38][1][1] = _reg_contacts[38][1][1]; _pre_contacts[38][1][0] = _reg_contacts[38][1][0]; _pre_contacts[38][0][1] = _reg_contacts[38][0][1]; _pre_contacts[38][0][0] = _reg_contacts[38][0][0]; _pre_contacts[37][1][1] = _reg_contacts[37][1][1]; _pre_contacts[37][1][0] = _reg_contacts[37][1][0]; _pre_contacts[37][0][1] = _reg_contacts[37][0][1]; _pre_contacts[37][0][0] = _reg_contacts[37][0][0]; _pre_contacts[36][1][1] = _reg_contacts[36][1][1]; _pre_contacts[36][1][0] = _reg_contacts[36][1][0]; _pre_contacts[36][0][1] = _reg_contacts[36][0][1]; _pre_contacts[36][0][0] = _reg_contacts[36][0][0]; _pre_contacts[35][1][1] = _reg_contacts[35][1][1]; _pre_contacts[35][1][0] = _reg_contacts[35][1][0]; _pre_contacts[35][0][1] = _reg_contacts[35][0][1]; _pre_contacts[35][0][0] = _reg_contacts[35][0][0]; _pre_contacts[34][1][1] = _reg_contacts[34][1][1]; _pre_contacts[34][1][0] = _reg_contacts[34][1][0]; _pre_contacts[34][0][1] = _reg_contacts[34][0][1]; _pre_contacts[34][0][0] = _reg_contacts[34][0][0]; _pre_contacts[33][1][1] = _reg_contacts[33][1][1]; _pre_contacts[33][1][0] = _reg_contacts[33][1][0]; _pre_contacts[33][0][1] = _reg_contacts[33][0][1]; _pre_contacts[33][0][0] = _reg_contacts[33][0][0]; _pre_contacts[32][1][1] = _reg_contacts[32][1][1]; _pre_contacts[32][1][0] = _reg_contacts[32][1][0]; _pre_contacts[32][0][1] = _reg_contacts[32][0][1]; _pre_contacts[32][0][0] = _reg_contacts[32][0][0]; _pre_contacts[31][1][1] = _reg_contacts[31][1][1]; _pre_contacts[31][1][0] = _reg_contacts[31][1][0]; _pre_contacts[31][0][1] = _reg_contacts[31][0][1]; _pre_contacts[31][0][0] = _reg_contacts[31][0][0]; _pre_contacts[30][1][1] = _reg_contacts[30][1][1]; _pre_contacts[30][1][0] = _reg_contacts[30][1][0]; _pre_contacts[30][0][1] = _reg_contacts[30][0][1]; _pre_contacts[30][0][0] = _reg_contacts[30][0][0]; _pre_contacts[29][1][1] = _reg_contacts[29][1][1]; _pre_contacts[29][1][0] = _reg_contacts[29][1][0]; _pre_contacts[29][0][1] = _reg_contacts[29][0][1]; _pre_contacts[29][0][0] = _reg_contacts[29][0][0]; _pre_contacts[28][1][1] = _reg_contacts[28][1][1]; _pre_contacts[28][1][0] = _reg_contacts[28][1][0]; _pre_contacts[28][0][1] = _reg_contacts[28][0][1]; _pre_contacts[28][0][0] = _reg_contacts[28][0][0]; _pre_contacts[27][1][1] = _reg_contacts[27][1][1]; _pre_contacts[27][1][0] = _reg_contacts[27][1][0]; _pre_contacts[27][0][1] = _reg_contacts[27][0][1]; _pre_contacts[27][0][0] = _reg_contacts[27][0][0]; _pre_contacts[26][1][1] = _reg_contacts[26][1][1]; _pre_contacts[26][1][0] = _reg_contacts[26][1][0]; _pre_contacts[26][0][1] = _reg_contacts[26][0][1]; _pre_contacts[26][0][0] = _reg_contacts[26][0][0]; _pre_contacts[25][1][1] = _reg_contacts[25][1][1]; _pre_contacts[25][1][0] = _reg_contacts[25][1][0]; _pre_contacts[25][0][1] = _reg_contacts[25][0][1]; _pre_contacts[25][0][0] = _reg_contacts[25][0][0]; _pre_contacts[24][1][1] = _reg_contacts[24][1][1]; _pre_contacts[24][1][0] = _reg_contacts[24][1][0]; _pre_contacts[24][0][1] = _reg_contacts[24][0][1]; _pre_contacts[24][0][0] = _reg_contacts[24][0][0]; _pre_contacts[23][1][1] = _reg_contacts[23][1][1]; _pre_contacts[23][1][0] = _reg_contacts[23][1][0]; _pre_contacts[23][0][1] = _reg_contacts[23][0][1]; _pre_contacts[23][0][0] = _reg_contacts[23][0][0]; _pre_contacts[22][1][1] = _reg_contacts[22][1][1]; _pre_contacts[22][1][0] = _reg_contacts[22][1][0]; _pre_contacts[22][0][1] = _reg_contacts[22][0][1]; _pre_contacts[22][0][0] = _reg_contacts[22][0][0]; _pre_contacts[21][1][1] = _reg_contacts[21][1][1]; _pre_contacts[21][1][0] = _reg_contacts[21][1][0]; _pre_contacts[21][0][1] = _reg_contacts[21][0][1]; _pre_contacts[21][0][0] = _reg_contacts[21][0][0]; _pre_contacts[20][1][1] = _reg_contacts[20][1][1]; _pre_contacts[20][1][0] = _reg_contacts[20][1][0]; _pre_contacts[20][0][1] = _reg_contacts[20][0][1]; _pre_contacts[20][0][0] = _reg_contacts[20][0][0]; _pre_contacts[19][1][1] = _reg_contacts[19][1][1]; _pre_contacts[19][1][0] = _reg_contacts[19][1][0]; _pre_contacts[19][0][1] = _reg_contacts[19][0][1]; _pre_contacts[19][0][0] = _reg_contacts[19][0][0]; _pre_contacts[18][1][1] = _reg_contacts[18][1][1]; _pre_contacts[18][1][0] = _reg_contacts[18][1][0]; _pre_contacts[18][0][1] = _reg_contacts[18][0][1]; _pre_contacts[18][0][0] = _reg_contacts[18][0][0]; _pre_contacts[17][1][1] = _reg_contacts[17][1][1]; _pre_contacts[17][1][0] = _reg_contacts[17][1][0]; _pre_contacts[17][0][1] = _reg_contacts[17][0][1]; _pre_contacts[17][0][0] = _reg_contacts[17][0][0]; _pre_contacts[16][1][1] = _reg_contacts[16][1][1]; _pre_contacts[16][1][0] = _reg_contacts[16][1][0]; _pre_contacts[16][0][1] = _reg_contacts[16][0][1]; _pre_contacts[16][0][0] = _reg_contacts[16][0][0]; _pre_contacts[15][1][1] = _reg_contacts[15][1][1]; _pre_contacts[15][1][0] = _reg_contacts[15][1][0]; _pre_contacts[15][0][1] = _reg_contacts[15][0][1]; _pre_contacts[15][0][0] = _reg_contacts[15][0][0]; _pre_contacts[14][1][1] = _reg_contacts[14][1][1]; _pre_contacts[14][1][0] = _reg_contacts[14][1][0]; _pre_contacts[14][0][1] = _reg_contacts[14][0][1]; _pre_contacts[14][0][0] = _reg_contacts[14][0][0]; _pre_contacts[13][1][1] = _reg_contacts[13][1][1]; _pre_contacts[13][1][0] = _reg_contacts[13][1][0]; _pre_contacts[13][0][1] = _reg_contacts[13][0][1]; _pre_contacts[13][0][0] = _reg_contacts[13][0][0]; _pre_contacts[12][1][1] = _reg_contacts[12][1][1]; _pre_contacts[12][1][0] = _reg_contacts[12][1][0]; _pre_contacts[12][0][1] = _reg_contacts[12][0][1]; _pre_contacts[12][0][0] = _reg_contacts[12][0][0]; _pre_contacts[11][1][1] = _reg_contacts[11][1][1]; _pre_contacts[11][1][0] = _reg_contacts[11][1][0]; _pre_contacts[11][0][1] = _reg_contacts[11][0][1]; _pre_contacts[11][0][0] = _reg_contacts[11][0][0]; _pre_contacts[10][1][1] = _reg_contacts[10][1][1]; _pre_contacts[10][1][0] = _reg_contacts[10][1][0]; _pre_contacts[10][0][1] = _reg_contacts[10][0][1]; _pre_contacts[10][0][0] = _reg_contacts[10][0][0]; _pre_contacts[9][1][1] = _reg_contacts[9][1][1]; _pre_contacts[9][1][0] = _reg_contacts[9][1][0]; _pre_contacts[9][0][1] = _reg_contacts[9][0][1]; _pre_contacts[9][0][0] = _reg_contacts[9][0][0]; _pre_contacts[8][1][1] = _reg_contacts[8][1][1]; _pre_contacts[8][1][0] = _reg_contacts[8][1][0]; _pre_contacts[8][0][1] = _reg_contacts[8][0][1]; _pre_contacts[8][0][0] = _reg_contacts[8][0][0]; _pre_contacts[7][1][1] = _reg_contacts[7][1][1]; _pre_contacts[7][1][0] = _reg_contacts[7][1][0]; _pre_contacts[7][0][1] = _reg_contacts[7][0][1]; _pre_contacts[7][0][0] = _reg_contacts[7][0][0]; _pre_contacts[6][1][1] = _reg_contacts[6][1][1]; _pre_contacts[6][1][0] = _reg_contacts[6][1][0]; _pre_contacts[6][0][1] = _reg_contacts[6][0][1]; _pre_contacts[6][0][0] = _reg_contacts[6][0][0]; _pre_contacts[5][1][1] = _reg_contacts[5][1][1]; _pre_contacts[5][1][0] = _reg_contacts[5][1][0]; _pre_contacts[5][0][1] = _reg_contacts[5][0][1]; _pre_contacts[5][0][0] = _reg_contacts[5][0][0]; _pre_contacts[4][1][1] = _reg_contacts[4][1][1]; _pre_contacts[4][1][0] = _reg_contacts[4][1][0]; _pre_contacts[4][0][1] = _reg_contacts[4][0][1]; _pre_contacts[4][0][0] = _reg_contacts[4][0][0]; _pre_contacts[3][1][1] = _reg_contacts[3][1][1]; _pre_contacts[3][1][0] = _reg_contacts[3][1][0]; _pre_contacts[3][0][1] = _reg_contacts[3][0][1]; _pre_contacts[3][0][0] = _reg_contacts[3][0][0]; _pre_contacts[2][1][1] = _reg_contacts[2][1][1]; _pre_contacts[2][1][0] = _reg_contacts[2][1][0]; _pre_contacts[2][0][1] = _reg_contacts[2][0][1]; _pre_contacts[2][0][0] = _reg_contacts[2][0][0]; _pre_contacts[1][1][1] = _reg_contacts[1][1][1]; _pre_contacts[1][1][0] = _reg_contacts[1][1][0]; _pre_contacts[1][0][1] = _reg_contacts[1][0][1]; _pre_contacts[1][0][0] = _reg_contacts[1][0][0]; _pre_contacts[0][1][1] = _reg_contacts[0][1][1]; _pre_contacts[0][1][0] = _reg_contacts[0][1][0]; _pre_contacts[0][0][1] = _reg_contacts[0][0][1]; _pre_contacts[0][0][0] = _reg_contacts[0][0][0]; _reg_contacts[0][0][0] = contacts[0][0][0]; _reg_contacts[0][0][1] = contacts[0][0][1]; _reg_contacts[0][1][0] = contacts[0][1][0]; _reg_contacts[0][1][1] = contacts[0][1][1]; _reg_contacts[1][0][0] = contacts[1][0][0]; _reg_contacts[1][0][1] = contacts[1][0][1]; _reg_contacts[1][1][0] = contacts[1][1][0]; _reg_contacts[1][1][1] = contacts[1][1][1]; _reg_contacts[2][0][0] = contacts[2][0][0]; _reg_contacts[2][0][1] = contacts[2][0][1]; _reg_contacts[2][1][0] = contacts[2][1][0]; _reg_contacts[2][1][1] = contacts[2][1][1]; _reg_contacts[3][0][0] = contacts[3][0][0]; _reg_contacts[3][0][1] = contacts[3][0][1]; _reg_contacts[3][1][0] = contacts[3][1][0]; _reg_contacts[3][1][1] = contacts[3][1][1]; _reg_contacts[4][0][0] = contacts[4][0][0]; _reg_contacts[4][0][1] = contacts[4][0][1]; _reg_contacts[4][1][0] = contacts[4][1][0]; _reg_contacts[4][1][1] = contacts[4][1][1]; _reg_contacts[5][0][0] = contacts[5][0][0]; _reg_contacts[5][0][1] = contacts[5][0][1]; _reg_contacts[5][1][0] = contacts[5][1][0]; _reg_contacts[5][1][1] = contacts[5][1][1]; _reg_contacts[6][0][0] = contacts[6][0][0]; _reg_contacts[6][0][1] = contacts[6][0][1]; _reg_contacts[6][1][0] = contacts[6][1][0]; _reg_contacts[6][1][1] = contacts[6][1][1]; _reg_contacts[7][0][0] = contacts[7][0][0]; _reg_contacts[7][0][1] = contacts[7][0][1]; _reg_contacts[7][1][0] = contacts[7][1][0]; _reg_contacts[7][1][1] = contacts[7][1][1]; _reg_contacts[8][0][0] = contacts[8][0][0]; _reg_contacts[8][0][1] = contacts[8][0][1]; _reg_contacts[8][1][0] = contacts[8][1][0]; _reg_contacts[8][1][1] = contacts[8][1][1]; _reg_contacts[9][0][0] = contacts[9][0][0]; _reg_contacts[9][0][1] = contacts[9][0][1]; _reg_contacts[9][1][0] = contacts[9][1][0]; _reg_contacts[9][1][1] = contacts[9][1][1]; _reg_contacts[10][0][0] = contacts[10][0][0]; _reg_contacts[10][0][1] = contacts[10][0][1]; _reg_contacts[10][1][0] = contacts[10][1][0]; _reg_contacts[10][1][1] = contacts[10][1][1]; _reg_contacts[11][0][0] = contacts[11][0][0]; _reg_contacts[11][0][1] = contacts[11][0][1]; _reg_contacts[11][1][0] = contacts[11][1][0]; _reg_contacts[11][1][1] = contacts[11][1][1]; _reg_contacts[12][0][0] = contacts[12][0][0]; _reg_contacts[12][0][1] = contacts[12][0][1]; _reg_contacts[12][1][0] = contacts[12][1][0]; _reg_contacts[12][1][1] = contacts[12][1][1]; _reg_contacts[13][0][0] = contacts[13][0][0]; _reg_contacts[13][0][1] = contacts[13][0][1]; _reg_contacts[13][1][0] = contacts[13][1][0]; _reg_contacts[13][1][1] = contacts[13][1][1]; _reg_contacts[14][0][0] = contacts[14][0][0]; _reg_contacts[14][0][1] = contacts[14][0][1]; _reg_contacts[14][1][0] = contacts[14][1][0]; _reg_contacts[14][1][1] = contacts[14][1][1]; _reg_contacts[15][0][0] = contacts[15][0][0]; _reg_contacts[15][0][1] = contacts[15][0][1]; _reg_contacts[15][1][0] = contacts[15][1][0]; _reg_contacts[15][1][1] = contacts[15][1][1]; _reg_contacts[16][0][0] = contacts[16][0][0]; _reg_contacts[16][0][1] = contacts[16][0][1]; _reg_contacts[16][1][0] = contacts[16][1][0]; _reg_contacts[16][1][1] = contacts[16][1][1]; _reg_contacts[17][0][0] = contacts[17][0][0]; _reg_contacts[17][0][1] = contacts[17][0][1]; _reg_contacts[17][1][0] = contacts[17][1][0]; _reg_contacts[17][1][1] = contacts[17][1][1]; _reg_contacts[18][0][0] = contacts[18][0][0]; _reg_contacts[18][0][1] = contacts[18][0][1]; _reg_contacts[18][1][0] = contacts[18][1][0]; _reg_contacts[18][1][1] = contacts[18][1][1]; _reg_contacts[19][0][0] = contacts[19][0][0]; _reg_contacts[19][0][1] = contacts[19][0][1]; _reg_contacts[19][1][0] = contacts[19][1][0]; _reg_contacts[19][1][1] = contacts[19][1][1]; _reg_contacts[20][0][0] = contacts[20][0][0]; _reg_contacts[20][0][1] = contacts[20][0][1]; _reg_contacts[20][1][0] = contacts[20][1][0]; _reg_contacts[20][1][1] = contacts[20][1][1]; _reg_contacts[21][0][0] = contacts[21][0][0]; _reg_contacts[21][0][1] = contacts[21][0][1]; _reg_contacts[21][1][0] = contacts[21][1][0]; _reg_contacts[21][1][1] = contacts[21][1][1]; _reg_contacts[22][0][0] = contacts[22][0][0]; _reg_contacts[22][0][1] = contacts[22][0][1]; _reg_contacts[22][1][0] = contacts[22][1][0]; _reg_contacts[22][1][1] = contacts[22][1][1]; _reg_contacts[23][0][0] = contacts[23][0][0]; _reg_contacts[23][0][1] = contacts[23][0][1]; _reg_contacts[23][1][0] = contacts[23][1][0]; _reg_contacts[23][1][1] = contacts[23][1][1]; _reg_contacts[24][0][0] = contacts[24][0][0]; _reg_contacts[24][0][1] = contacts[24][0][1]; _reg_contacts[24][1][0] = contacts[24][1][0]; _reg_contacts[24][1][1] = contacts[24][1][1]; _reg_contacts[25][0][0] = contacts[25][0][0]; _reg_contacts[25][0][1] = contacts[25][0][1]; _reg_contacts[25][1][0] = contacts[25][1][0]; _reg_contacts[25][1][1] = contacts[25][1][1]; _reg_contacts[26][0][0] = contacts[26][0][0]; _reg_contacts[26][0][1] = contacts[26][0][1]; _reg_contacts[26][1][0] = contacts[26][1][0]; _reg_contacts[26][1][1] = contacts[26][1][1]; _reg_contacts[27][0][0] = contacts[27][0][0]; _reg_contacts[27][0][1] = contacts[27][0][1]; _reg_contacts[27][1][0] = contacts[27][1][0]; _reg_contacts[27][1][1] = contacts[27][1][1]; _reg_contacts[28][0][0] = contacts[28][0][0]; _reg_contacts[28][0][1] = contacts[28][0][1]; _reg_contacts[28][1][0] = contacts[28][1][0]; _reg_contacts[28][1][1] = contacts[28][1][1]; _reg_contacts[29][0][0] = contacts[29][0][0]; _reg_contacts[29][0][1] = contacts[29][0][1]; _reg_contacts[29][1][0] = contacts[29][1][0]; _reg_contacts[29][1][1] = contacts[29][1][1]; _reg_contacts[30][0][0] = contacts[30][0][0]; _reg_contacts[30][0][1] = contacts[30][0][1]; _reg_contacts[30][1][0] = contacts[30][1][0]; _reg_contacts[30][1][1] = contacts[30][1][1]; _reg_contacts[31][0][0] = contacts[31][0][0]; _reg_contacts[31][0][1] = contacts[31][0][1]; _reg_contacts[31][1][0] = contacts[31][1][0]; _reg_contacts[31][1][1] = contacts[31][1][1]; _reg_contacts[32][0][0] = contacts[32][0][0]; _reg_contacts[32][0][1] = contacts[32][0][1]; _reg_contacts[32][1][0] = contacts[32][1][0]; _reg_contacts[32][1][1] = contacts[32][1][1]; _reg_contacts[33][0][0] = contacts[33][0][0]; _reg_contacts[33][0][1] = contacts[33][0][1]; _reg_contacts[33][1][0] = contacts[33][1][0]; _reg_contacts[33][1][1] = contacts[33][1][1]; _reg_contacts[34][0][0] = contacts[34][0][0]; _reg_contacts[34][0][1] = contacts[34][0][1]; _reg_contacts[34][1][0] = contacts[34][1][0]; _reg_contacts[34][1][1] = contacts[34][1][1]; _reg_contacts[35][0][0] = contacts[35][0][0]; _reg_contacts[35][0][1] = contacts[35][0][1]; _reg_contacts[35][1][0] = contacts[35][1][0]; _reg_contacts[35][1][1] = contacts[35][1][1]; _reg_contacts[36][0][0] = contacts[36][0][0]; _reg_contacts[36][0][1] = contacts[36][0][1]; _reg_contacts[36][1][0] = contacts[36][1][0]; _reg_contacts[36][1][1] = contacts[36][1][1]; _reg_contacts[37][0][0] = contacts[37][0][0]; _reg_contacts[37][0][1] = contacts[37][0][1]; _reg_contacts[37][1][0] = contacts[37][1][0]; _reg_contacts[37][1][1] = contacts[37][1][1]; _reg_contacts[38][0][0] = contacts[38][0][0]; _reg_contacts[38][0][1] = contacts[38][0][1]; _reg_contacts[38][1][0] = contacts[38][1][0]; _reg_contacts[38][1][1] = contacts[38][1][1]; _reg_contacts[39][0][0] = contacts[39][0][0]; _reg_contacts[39][0][1] = contacts[39][0][1]; _reg_contacts[39][1][0] = contacts[39][1][0]; _reg_contacts[39][1][1] = contacts[39][1][1]; _reg_contacts[40][0][0] = contacts[40][0][0]; _reg_contacts[40][0][1] = contacts[40][0][1]; _reg_contacts[40][1][0] = contacts[40][1][0]; _reg_contacts[40][1][1] = contacts[40][1][1]; _reg_contacts[41][0][0] = contacts[41][0][0]; _reg_contacts[41][0][1] = contacts[41][0][1]; _reg_contacts[41][1][0] = contacts[41][1][0]; _reg_contacts[41][1][1] = contacts[41][1][1]; _reg_contacts[42][0][0] = contacts[42][0][0]; _reg_contacts[42][0][1] = contacts[42][0][1]; _reg_contacts[42][1][0] = contacts[42][1][0]; _reg_contacts[42][1][1] = contacts[42][1][1]; _reg_contacts[43][0][0] = contacts[43][0][0]; _reg_contacts[43][0][1] = contacts[43][0][1]; _reg_contacts[43][1][0] = contacts[43][1][0]; _reg_contacts[43][1][1] = contacts[43][1][1]; _reg_contacts[44][0][0] = contacts[44][0][0]; _reg_contacts[44][0][1] = contacts[44][0][1]; _reg_contacts[44][1][0] = contacts[44][1][0]; _reg_contacts[44][1][1] = contacts[44][1][1]; _reg_contacts[45][0][0] = contacts[45][0][0]; _reg_contacts[45][0][1] = contacts[45][0][1]; _reg_contacts[45][1][0] = contacts[45][1][0]; _reg_contacts[45][1][1] = contacts[45][1][1]; _reg_contacts[46][0][0] = contacts[46][0][0]; _reg_contacts[46][0][1] = contacts[46][0][1]; _reg_contacts[46][1][0] = contacts[46][1][0]; _reg_contacts[46][1][1] = contacts[46][1][1]; _reg_contacts[47][0][0] = contacts[47][0][0]; _reg_contacts[47][0][1] = contacts[47][0][1]; _reg_contacts[47][1][0] = contacts[47][1][0]; _reg_contacts[47][1][1] = contacts[47][1][1]"
+      }
+    ],
+    "transitions": [],
+    "variables": [
+      {
+        "id": "contacts",
+        "type": "int",
+        "isInput": true,
+        "isOutput": false,
+        "isConst": false,
+        "cardinalities": [
+          48,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "trackSpeeds",
+        "type": "int",
+        "isInput": false,
+        "isOutput": true,
+        "isConst": false,
+        "cardinalities": [
+          48
+        ]
+      },
+      {
+        "id": "points",
+        "type": "bool",
+        "isInput": false,
+        "isOutput": true,
+        "isConst": false,
+        "cardinalities": [
+          30
+        ]
+      },
+      {
+        "id": "signals",
+        "type": "bool",
+        "isInput": false,
+        "isOutput": true,
+        "isConst": false,
+        "cardinalities": [
+          48,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "lights",
+        "type": "bool",
+        "isInput": false,
+        "isOutput": true,
+        "isConst": false,
+        "cardinalities": [
+          24
+        ]
+      },
+      {
+        "id": "clk",
+        "type": "float",
+        "initialValue": "0.0",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": false,
+        "cardinalities": []
+      },
+      {
+        "id": "closeGate",
+        "type": "bool",
+        "isInput": false,
+        "isOutput": true,
+        "isConst": false,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_ST_0",
+        "type": "int",
+        "initialValue": "0",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_ST_1",
+        "type": "int",
+        "initialValue": "1",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_ST_2",
+        "type": "int",
+        "initialValue": "2",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_ST_3",
+        "type": "int",
+        "initialValue": "3",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_ST_4",
+        "type": "int",
+        "initialValue": "4",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_ST_5",
+        "type": "int",
+        "initialValue": "5",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_ST_6",
+        "type": "int",
+        "initialValue": "6",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_0",
+        "type": "int",
+        "initialValue": "7",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_1",
+        "type": "int",
+        "initialValue": "8",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_2",
+        "type": "int",
+        "initialValue": "9",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_3",
+        "type": "int",
+        "initialValue": "10",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_4",
+        "type": "int",
+        "initialValue": "11",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_5",
+        "type": "int",
+        "initialValue": "12",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_6",
+        "type": "int",
+        "initialValue": "13",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_7",
+        "type": "int",
+        "initialValue": "14",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KH_LN_8",
+        "type": "int",
+        "initialValue": "15",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KIO_LN_0",
+        "type": "int",
+        "initialValue": "16",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "KIO_LN_1",
+        "type": "int",
+        "initialValue": "17",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_ST_0",
+        "type": "int",
+        "initialValue": "18",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_ST_1",
+        "type": "int",
+        "initialValue": "19",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_ST_2",
+        "type": "int",
+        "initialValue": "20",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_ST_3",
+        "type": "int",
+        "initialValue": "21",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_ST_4",
+        "type": "int",
+        "initialValue": "22",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_LN_0",
+        "type": "int",
+        "initialValue": "23",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_LN_1",
+        "type": "int",
+        "initialValue": "24",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_LN_2",
+        "type": "int",
+        "initialValue": "25",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_LN_3",
+        "type": "int",
+        "initialValue": "26",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_LN_4",
+        "type": "int",
+        "initialValue": "27",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_LN_5",
+        "type": "int",
+        "initialValue": "28",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OC_JCT_0",
+        "type": "int",
+        "initialValue": "29",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_JCT_0",
+        "type": "int",
+        "initialValue": "30",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_LN_0",
+        "type": "int",
+        "initialValue": "31",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_LN_1",
+        "type": "int",
+        "initialValue": "32",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_LN_2",
+        "type": "int",
+        "initialValue": "33",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_LN_3",
+        "type": "int",
+        "initialValue": "34",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_LN_4",
+        "type": "int",
+        "initialValue": "35",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_LN_5",
+        "type": "int",
+        "initialValue": "36",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_ST_0",
+        "type": "int",
+        "initialValue": "37",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_ST_1",
+        "type": "int",
+        "initialValue": "38",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_ST_2",
+        "type": "int",
+        "initialValue": "39",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_ST_3",
+        "type": "int",
+        "initialValue": "40",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IC_ST_4",
+        "type": "int",
+        "initialValue": "41",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IO_LN_0",
+        "type": "int",
+        "initialValue": "42",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IO_LN_1",
+        "type": "int",
+        "initialValue": "43",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "IO_LN_2",
+        "type": "int",
+        "initialValue": "44",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OI_LN_0",
+        "type": "int",
+        "initialValue": "45",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OI_LN_1",
+        "type": "int",
+        "initialValue": "46",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "OI_LN_2",
+        "type": "int",
+        "initialValue": "47",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "BRANCH",
+        "type": "bool",
+        "initialValue": "true",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "STRAIGHT",
+        "type": "bool",
+        "initialValue": "false",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "DIR_NONE",
+        "type": "int",
+        "initialValue": "0",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "DIR_FORWARD",
+        "type": "int",
+        "initialValue": "1",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "DIR_BACKWARD",
+        "type": "int",
+        "initialValue": "2",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "firstContact",
+        "type": "int",
+        "initialValue": "0",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "secondContact",
+        "type": "int",
+        "initialValue": "1",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "DIR_UNKOWN",
+        "type": "int",
+        "initialValue": "3",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": true,
+        "cardinalities": []
+      },
+      {
+        "id": "muteBell",
+        "type": "bool",
+        "initialValue": "false",
+        "isInput": false,
+        "isOutput": true,
+        "isConst": false,
+        "cardinalities": []
+      },
+      {
+        "id": "deltaT",
+        "type": "float",
+        "initialValue": "0.0",
+        "isInput": true,
+        "isOutput": false,
+        "isConst": false,
+        "cardinalities": []
+      },
+      {
+        "id": "sleepT",
+        "type": "float",
+        "initialValue": "0.0",
+        "isInput": false,
+        "isOutput": true,
+        "isConst": false,
+        "cardinalities": []
+      },
+      {
+        "id": "_reg_contacts",
+        "type": "int",
+        "initialValue": "{{{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}, {{0, 0}, {0, 0}}}",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": false,
+        "cardinalities": [
+          48,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "_pre_contacts",
+        "type": "int",
+        "isInput": false,
+        "isOutput": false,
+        "isConst": false,
+        "cardinalities": [
+          48,
+          2,
+          2
+        ]
+      }
+    ],
+    "isInitial": false,
+    "isFinal": false,
+    "isConnector": false,
+    "regions": [
+      {
+        "id": "Thread_5",
+        "label": "",
+        "states": [
+          {
+            "id": "init",
+            "label": "init",
+            "actions": [
+              {
+                "type": "during",
+                "isImmediate": false,
+                "action": "clk += deltaT"
+              }
+            ],
+            "transitions": [
+              {
+                "targetID": "_0_Parallel",
+                "isImmediate": true,
+                "preemption": "weak",
+                "history": false
+              }
+            ],
+            "variables": [],
+            "isInitial": true,
+            "isFinal": false,
+            "isConnector": false,
+            "regions": []
+          },
+          {
+            "id": "_0_Parallel",
+            "label": "_0_Parallel",
+            "actions": [
+              {
+                "type": "during",
+                "isImmediate": false,
+                "action": "clk += deltaT"
+              }
+            ],
+            "transitions": [
+              {
+                "targetID": "done61",
+                "isImmediate": true,
+                "preemption": "termination",
+                "history": false
+              }
+            ],
+            "variables": [],
+            "isInitial": false,
+            "isFinal": false,
+            "isConnector": false,
+            "regions": [
+              {
+                "id": "Thread_6",
+                "label": "",
+                "states": [
+                  {
+                    "id": "init0",
+                    "label": "init",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_1_SetPoint",
+                        "isImmediate": true,
+                        "preemption": "weak",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": true,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": []
+                  },
+                  {
+                    "id": "_1_SetPoint",
+                    "label": "_1_SetPoint",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_2_TimeWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_points",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init1",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S0",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "points[20] = BRANCH"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S0",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S1",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "points[24] = BRANCH"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S1",
+                            "label": "_S1",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_2_TimeWait",
+                    "label": "_2_TimeWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_3_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [
+                      {
+                        "id": "_region0_Wait_1_clk",
+                        "type": "float",
+                        "initialValue": "0.0",
+                        "isInput": false,
+                        "isOutput": false,
+                        "isConst": false,
+                        "cardinalities": []
+                      }
+                    ],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Wait_1",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init2",
+                            "label": "init",
+                            "actions": [
+                              {
+                                "type": "during",
+                                "isImmediate": false,
+                                "action": "_region0_Wait_1_clk += deltaT"
+                              },
+                              {
+                                "type": "during",
+                                "isImmediate": true,
+                                "guard": "_region0_Wait_1_clk < 1000.0",
+                                "action": "sleepT min= 1000.0 - _region0_Wait_1_clk"
+                              }
+                            ],
+                            "transitions": [
+                              {
+                                "targetID": "done",
+                                "isImmediate": false,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "_region0_Wait_1_clk >= 1000"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done",
+                            "label": "done",
+                            "actions": [
+                              {
+                                "type": "during",
+                                "isImmediate": false,
+                                "action": "_region0_Wait_1_clk += deltaT"
+                              }
+                            ],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_3_SetTrack",
+                    "label": "_3_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_4_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init3",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S04",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_LN_3] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S04",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_4_SetTrack",
+                    "label": "_4_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_5_ContactWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_0",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init5",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S06",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_ST_3] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S06",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S17",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_ST_4] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S17",
+                            "label": "_S1",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S2",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_LN_0] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S2",
+                            "label": "_S2",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S3",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_LN_1] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S3",
+                            "label": "_S3",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S4",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_LN_2] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S4",
+                            "label": "_S4",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S5",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_LN_3] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S5",
+                            "label": "_S5",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S6",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_LN_4] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S6",
+                            "label": "_S6",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S7",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_JCT_0] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S7",
+                            "label": "_S7",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S8",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_LN_5] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S8",
+                            "label": "_S8",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S9",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_ST_0] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S9",
+                            "label": "_S9",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_5_ContactWait",
+                    "label": "_5_ContactWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_6_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Reach_contact_0_IC_ST_3",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init8",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "done9",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "contacts[IC_ST_3][firstContact][1] != _pre_contacts[IC_ST_3][firstContact][1] && contacts[IC_ST_3][firstContact][1] % 2 == 1"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done9",
+                            "label": "done",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_6_SetTrack",
+                    "label": "_6_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_7_ContactWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_1",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init10",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S011",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_ST_0] = 45"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S011",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S112",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_ST_3] = 45"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S112",
+                            "label": "_S1",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_7_ContactWait",
+                    "label": "_7_ContactWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_8_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Reach_contact_1_IC_ST_3",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init13",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "done14",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "contacts[IC_ST_3][secondContact][1] != _pre_contacts[IC_ST_3][secondContact][1] && contacts[IC_ST_3][secondContact][1] % 2 == 1"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done14",
+                            "label": "done",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_8_SetTrack",
+                    "label": "_8_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "done17",
+                        "isImmediate": true,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_2",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init15",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S016",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[IC_ST_3] = 0"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S016",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "done17",
+                    "label": "done",
+                    "actions": [],
+                    "transitions": [],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": true,
+                    "isConnector": false,
+                    "regions": []
+                  }
+                ]
+              },
+              {
+                "id": "Thread_7",
+                "label": "",
+                "states": [
+                  {
+                    "id": "init18",
+                    "label": "init",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_9_SetPoint",
+                        "isImmediate": true,
+                        "preemption": "weak",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": true,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": []
+                  },
+                  {
+                    "id": "_9_SetPoint",
+                    "label": "_9_SetPoint",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_10_TimeWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_points_3",
+                        "label": "Set_points",
+                        "states": [
+                          {
+                            "id": "init19",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S020",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "points[7] = BRANCH"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S020",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S121",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "points[8] = BRANCH"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S121",
+                            "label": "_S1",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S222",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "points[15] = BRANCH"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S222",
+                            "label": "_S2",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_10_TimeWait",
+                    "label": "_10_TimeWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_11_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [
+                      {
+                        "id": "_region0_Wait_1_clk",
+                        "type": "float",
+                        "initialValue": "0.0",
+                        "isInput": false,
+                        "isOutput": false,
+                        "isConst": false,
+                        "cardinalities": []
+                      }
+                    ],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Wait_1_4",
+                        "label": "Wait_1",
+                        "states": [
+                          {
+                            "id": "init23",
+                            "label": "init",
+                            "actions": [
+                              {
+                                "type": "during",
+                                "isImmediate": false,
+                                "action": "_region0_Wait_1_clk += deltaT"
+                              },
+                              {
+                                "type": "during",
+                                "isImmediate": true,
+                                "guard": "_region0_Wait_1_clk < 1000.0",
+                                "action": "sleepT min= 1000.0 - _region0_Wait_1_clk"
+                              }
+                            ],
+                            "transitions": [
+                              {
+                                "targetID": "done24",
+                                "isImmediate": false,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "_region0_Wait_1_clk >= 1000"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done24",
+                            "label": "done",
+                            "actions": [
+                              {
+                                "type": "during",
+                                "isImmediate": false,
+                                "action": "_region0_Wait_1_clk += deltaT"
+                              }
+                            ],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_11_SetTrack",
+                    "label": "_11_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_12_ContactWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_5",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init25",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S026",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_ST_2] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S026",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S127",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_ST_6] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S127",
+                            "label": "_S1",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S228",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_0] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S228",
+                            "label": "_S2",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S329",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_1] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S329",
+                            "label": "_S3",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S430",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_2] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S430",
+                            "label": "_S4",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S531",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_4] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S531",
+                            "label": "_S5",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S632",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_6] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S632",
+                            "label": "_S6",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_12_ContactWait",
+                    "label": "_12_ContactWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_13_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Reach_contact_0_KH_LN_6",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init33",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "done34",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "contacts[KH_LN_6][firstContact][1] != _pre_contacts[KH_LN_6][firstContact][1] && contacts[KH_LN_6][firstContact][1] % 2 == 1"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done34",
+                            "label": "done",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_13_SetTrack",
+                    "label": "_13_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_14_ContactWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_6",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init35",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S036",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_6] = 45"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S036",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_14_ContactWait",
+                    "label": "_14_ContactWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_15_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Reach_contact_1_KH_LN_6",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init37",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "done38",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "contacts[KH_LN_6][secondContact][1] != _pre_contacts[KH_LN_6][secondContact][1] && contacts[KH_LN_6][secondContact][1] % 2 == 1"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done38",
+                            "label": "done",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_15_SetTrack",
+                    "label": "_15_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_16_TimeWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_7",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init39",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S040",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_6] = 0"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S040",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_16_TimeWait",
+                    "label": "_16_TimeWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_17_SetPoint",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [
+                      {
+                        "id": "_region0_Wait_5_clk",
+                        "type": "float",
+                        "initialValue": "0.0",
+                        "isInput": false,
+                        "isOutput": false,
+                        "isConst": false,
+                        "cardinalities": []
+                      }
+                    ],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Wait_5",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init41",
+                            "label": "init",
+                            "actions": [
+                              {
+                                "type": "during",
+                                "isImmediate": false,
+                                "action": "_region0_Wait_5_clk += deltaT"
+                              },
+                              {
+                                "type": "during",
+                                "isImmediate": true,
+                                "guard": "_region0_Wait_5_clk < 5000.0",
+                                "action": "sleepT min= 5000.0 - _region0_Wait_5_clk"
+                              }
+                            ],
+                            "transitions": [
+                              {
+                                "targetID": "done42",
+                                "isImmediate": false,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "_region0_Wait_5_clk >= 5000"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done42",
+                            "label": "done",
+                            "actions": [
+                              {
+                                "type": "during",
+                                "isImmediate": false,
+                                "action": "_region0_Wait_5_clk += deltaT"
+                              }
+                            ],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_17_SetPoint",
+                    "label": "_17_SetPoint",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_18_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_points_8",
+                        "label": "Set_points",
+                        "states": [
+                          {
+                            "id": "init43",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S044",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "points[1] = BRANCH"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S044",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S145",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "points[4] = BRANCH"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S145",
+                            "label": "_S1",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_18_SetTrack",
+                    "label": "_18_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_19_ContactWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_9",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init46",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S047",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_6] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S047",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S148",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_7] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S148",
+                            "label": "_S1",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S249",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_8] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S249",
+                            "label": "_S2",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S350",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_ST_0] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S350",
+                            "label": "_S3",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S451",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_ST_2] = 120"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S451",
+                            "label": "_S4",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_19_ContactWait",
+                    "label": "_19_ContactWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_20_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Reach_contact_0_KH_ST_2",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init52",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "done53",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "contacts[KH_ST_2][firstContact][1] != _pre_contacts[KH_ST_2][firstContact][1] && contacts[KH_ST_2][firstContact][1] % 2 == 1"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done53",
+                            "label": "done",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_20_SetTrack",
+                    "label": "_20_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_21_ContactWait",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_10",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init54",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S055",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_ST_2] = 45"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S055",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_21_ContactWait",
+                    "label": "_21_ContactWait",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "_22_SetTrack",
+                        "isImmediate": false,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Reach_contact_1_KH_ST_2",
+                        "label": "",
+                        "states": [
+                          {
+                            "id": "init56",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "done57",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "guard": "contacts[KH_ST_2][secondContact][1] != _pre_contacts[KH_ST_2][secondContact][1] && contacts[KH_ST_2][secondContact][1] % 2 == 1"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "done57",
+                            "label": "done",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "_22_SetTrack",
+                    "label": "_22_SetTrack",
+                    "actions": [],
+                    "transitions": [
+                      {
+                        "targetID": "done60",
+                        "isImmediate": true,
+                        "preemption": "termination",
+                        "history": false
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": [
+                      {
+                        "id": "Set_tracks_11",
+                        "label": "Set_tracks",
+                        "states": [
+                          {
+                            "id": "init58",
+                            "label": "init",
+                            "actions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_S059",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_ST_2] = 0"
+                              }
+                            ],
+                            "variables": [],
+                            "isInitial": true,
+                            "isFinal": false,
+                            "isConnector": false,
+                            "regions": []
+                          },
+                          {
+                            "id": "_S059",
+                            "label": "_S0",
+                            "actions": [],
+                            "transitions": [],
+                            "variables": [],
+                            "isInitial": false,
+                            "isFinal": true,
+                            "isConnector": false,
+                            "regions": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "done60",
+                    "label": "done",
+                    "actions": [],
+                    "transitions": [],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": true,
+                    "isConnector": false,
+                    "regions": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "done61",
+            "label": "done",
+            "actions": [
+              {
+                "type": "during",
+                "isImmediate": false,
+                "action": "clk += deltaT"
+              }
+            ],
+            "transitions": [],
+            "variables": [],
+            "isInitial": false,
+            "isFinal": true,
+            "isConnector": false,
+            "regions": []
+          }
+        ]
+      }
+    ]
+  }
+]

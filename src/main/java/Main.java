@@ -29,10 +29,14 @@ public class Main {
         int[] oldTrackSpeeds = controller.trackSpeeds;
         boolean oldCloseGate = controller.closeGate;
 
+        double lastTickTime = 0;
+
         // old* vars and controller should not have the same reference to the same output arrays.
         controller.reset();
 
         railwayManager.connect();
+        // initial immediate connector workaround.
+        controller.tick();
 
         while (!controller.isTerminated()) {
             try {
@@ -53,8 +57,14 @@ public class Main {
                     }
                 }
 
+                // time management
+                double currentTime = System.currentTimeMillis();
+                controller.deltaT = currentTime - lastTickTime;
+
                 // run controller
                 controller.tick();
+
+                lastTickTime = currentTime;
 
                 // store old output so we can only send the changes to the rpies.
                 for (int i = 0; i < controller.points.length; ++i) {
@@ -99,7 +109,7 @@ public class Main {
 
                 // submit new railway State
                 railwayManager.setRailway(true);
-                Thread.sleep(Config.getConfig().sleepMs);
+                Thread.sleep(Math.min(Config.getConfig().sleepMs, (int)controller.sleepT));
 
             } catch (Exception e) {
                 System.err.println("FATAL ERROR: STOPPING RAILWAY");
