@@ -82,7 +82,7 @@ public class Main {
                 }
 
                 for (int i = 0; i < controller.trackSpeeds.length; ++i) {
-                    int speed = controller.trackSpeeds[i];
+                    int speed = Math.abs(controller.trackSpeeds[i]);
                     if (speed != oldTrackSpeeds[i]) {
                         railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : speed > 0 ? 1 : 2, speed);
                         oldTrackSpeeds[i] = controller.trackSpeeds[i];
