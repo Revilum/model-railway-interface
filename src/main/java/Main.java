@@ -82,9 +82,9 @@ public class Main {
                 }
 
                 for (int i = 0; i < controller.trackSpeeds.length; ++i) {
-                    int speed = Math.abs(controller.trackSpeeds[i]);
+                    int speed = controller.trackSpeeds[i];
                     if (speed != oldTrackSpeeds[i]) {
-                        railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : speed > 0 ? 1 : 2, speed);
+                        railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : speed > 0 ? 1 : 2, Math.abs(speed));
                         oldTrackSpeeds[i] = controller.trackSpeeds[i];
                     }
                 }
@@ -102,7 +102,9 @@ public class Main {
 
                 if (controller.closeGate != oldCloseGate) {
                     railwayManager.setBell("Bell_0", controller.closeGate);
-                    railwayManager.setGate("Gate_0", controller.closeGate);
+                    if (!controller.muteBell) {
+                        railwayManager.setGate("Gate_0", controller.closeGate);
+                    }
                     railwayManager.setGate("Gate_1", controller.closeGate);
                 }
                 oldCloseGate = controller.closeGate;
