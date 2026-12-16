@@ -587,8 +587,8 @@
         "label": "",
         "states": [
           {
-            "id": "_0_Parallel",
-            "label": "_0_Parallel",
+            "id": "init",
+            "label": "init",
             "actions": [
               {
                 "type": "during",
@@ -598,32 +598,79 @@
             ],
             "transitions": [
               {
-                "targetID": "_P88",
-                "isImmediate": false,
-                "preemption": "termination",
-                "history": false
+                "targetID": "_Crossing0",
+                "isImmediate": true,
+                "preemption": "weak",
+                "history": false,
+                "action": "closeGate = true"
               }
             ],
             "variables": [],
             "isInitial": true,
             "isFinal": false,
             "isConnector": false,
+            "regions": []
+          },
+          {
+            "id": "_Crossing0",
+            "label": "_Crossing0",
+            "actions": [
+              {
+                "type": "during",
+                "isImmediate": false,
+                "action": "clk += deltaT"
+              }
+            ],
+            "transitions": [
+              {
+                "targetID": "_TW1",
+                "isImmediate": false,
+                "preemption": "termination",
+                "history": false
+              }
+            ],
+            "variables": [
+              {
+                "id": "clk",
+                "type": "float",
+                "initialValue": "0.0",
+                "isInput": false,
+                "isOutput": false,
+                "isConst": false,
+                "cardinalities": []
+              }
+            ],
+            "isInitial": false,
+            "isFinal": false,
+            "isConnector": false,
             "regions": [
               {
-                "id": "_P19",
-                "label": "",
+                "id": "_TW59",
+                "label": "TimeWait_20",
                 "states": [
                   {
-                    "id": "init",
+                    "id": "init0",
                     "label": "init",
-                    "actions": [],
+                    "actions": [
+                      {
+                        "type": "during",
+                        "isImmediate": false,
+                        "action": "clk += deltaT"
+                      },
+                      {
+                        "type": "during",
+                        "isImmediate": true,
+                        "guard": "clk < 20000.0",
+                        "action": "sleepT min= 20000.0 - clk"
+                      }
+                    ],
                     "transitions": [
                       {
-                        "targetID": "_P1",
-                        "isImmediate": true,
+                        "targetID": "done",
+                        "isImmediate": false,
                         "preemption": "weak",
                         "history": false,
-                        "action": "points[20] = BRANCH"
+                        "guard": "clk >= 20000"
                       }
                     ],
                     "variables": [],
@@ -633,2450 +680,15 @@
                     "regions": []
                   },
                   {
-                    "id": "_P1",
-                    "label": "_P1",
-                    "actions": [],
-                    "transitions": [
+                    "id": "done",
+                    "label": "done",
+                    "actions": [
                       {
-                        "targetID": "_P2",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[24] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P2",
-                    "label": "_P2",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_TW3",
+                        "type": "during",
                         "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
+                        "action": "clk += deltaT"
                       }
                     ],
-                    "variables": [
-                      {
-                        "id": "clk",
-                        "type": "float",
-                        "initialValue": "0.0",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "_TW20",
-                        "label": "TimeWait_1",
-                        "states": [
-                          {
-                            "id": "init0",
-                            "label": "init",
-                            "actions": [
-                              {
-                                "type": "during",
-                                "isImmediate": false,
-                                "action": "clk += deltaT"
-                              },
-                              {
-                                "type": "during",
-                                "isImmediate": true,
-                                "guard": "clk < 1000.0",
-                                "action": "sleepT min= 1000.0 - clk"
-                              }
-                            ],
-                            "transitions": [
-                              {
-                                "targetID": "done",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "clk >= 1000"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done",
-                            "label": "done",
-                            "actions": [
-                              {
-                                "type": "during",
-                                "isImmediate": false,
-                                "action": "clk += deltaT"
-                              }
-                            ],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_TW3",
-                    "label": "_TW3",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T4",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_LN_3] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T4",
-                    "label": "_T4",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T5",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_ST_3] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T5",
-                    "label": "_T5",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T6",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_ST_4] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T6",
-                    "label": "_T6",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T7",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_LN_0] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T7",
-                    "label": "_T7",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T8",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_LN_1] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T8",
-                    "label": "_T8",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T9",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_LN_2] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T9",
-                    "label": "_T9",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T10",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_LN_3] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T10",
-                    "label": "_T10",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T11",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_LN_4] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T11",
-                    "label": "_T11",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T12",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_JCT_0] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T12",
-                    "label": "_T12",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T13",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_LN_5] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T13",
-                    "label": "_T13",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T14",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_ST_0] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T14",
-                    "label": "Contact_wait_21",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_16",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_21",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init1",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_15",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[IC_ST_3][firstCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_15",
-                            "label": "_Contact_Wait_15",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done2",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[IC_ST_3][firstCont][1] != startContactCount && contacts[IC_ST_3][firstCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done2",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_16",
-                    "label": "_Wait_Done_16",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T17",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_ST_0] = 45"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T17",
-                    "label": "_T17",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T18",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_ST_3] = 45"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T18",
-                    "label": "Contact_wait_22",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_20",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_22",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init3",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_19",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[IC_ST_3][secondCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_19",
-                            "label": "_Contact_Wait_19",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done4",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[IC_ST_3][secondCont][1] != startContactCount && contacts[IC_ST_3][secondCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done4",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_20",
-                    "label": "_Wait_Done_20",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T21",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[IC_ST_3] = 0"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": true,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T21",
-                    "label": "_T21",
-                    "actions": [],
-                    "transitions": [],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": true,
-                    "isConnector": false,
-                    "regions": []
-                  }
-                ],
-                "variables": []
-              },
-              {
-                "id": "_P23",
-                "label": "",
-                "states": [
-                  {
-                    "id": "init5",
-                    "label": "init",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P22",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[7] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": true,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P22",
-                    "label": "_P22",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P236",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[8] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P236",
-                    "label": "_P23",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P24",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[15] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P24",
-                    "label": "_P24",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_TW25",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "clk",
-                        "type": "float",
-                        "initialValue": "0.0",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "_TW24",
-                        "label": "TimeWait_1",
-                        "states": [
-                          {
-                            "id": "init7",
-                            "label": "init",
-                            "actions": [
-                              {
-                                "type": "during",
-                                "isImmediate": false,
-                                "action": "clk += deltaT"
-                              },
-                              {
-                                "type": "during",
-                                "isImmediate": true,
-                                "guard": "clk < 1000.0",
-                                "action": "sleepT min= 1000.0 - clk"
-                              }
-                            ],
-                            "transitions": [
-                              {
-                                "targetID": "done8",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "clk >= 1000"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done8",
-                            "label": "done",
-                            "actions": [
-                              {
-                                "type": "during",
-                                "isImmediate": false,
-                                "action": "clk += deltaT"
-                              }
-                            ],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_TW25",
-                    "label": "_TW25",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T26",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_2] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T26",
-                    "label": "_T26",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T27",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_6] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T27",
-                    "label": "_T27",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T28",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_0] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T28",
-                    "label": "_T28",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T29",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_1] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T29",
-                    "label": "_T29",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T30",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_2] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T30",
-                    "label": "_T30",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T31",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_4] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T31",
-                    "label": "_T31",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T32",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_6] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T32",
-                    "label": "Contact_wait_25",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_34",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_25",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init9",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_33",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_LN_6][firstCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_33",
-                            "label": "_Contact_Wait_33",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done10",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_LN_6][firstCont][1] != startContactCount && contacts[KH_LN_6][firstCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "done10",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_34",
-                    "label": "_Wait_Done_34",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T35",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_6] = 45"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T35",
-                    "label": "Contact_wait_26",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_37",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_26",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init11",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_36",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_LN_6][secondCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_36",
-                            "label": "_Contact_Wait_36",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done12",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_LN_6][secondCont][1] != startContactCount && contacts[KH_LN_6][secondCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done12",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_37",
-                    "label": "_Wait_Done_37",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T38",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_6] = 0"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T38",
-                    "label": "Contact_wait_27",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_40",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_27",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init13",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_39",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_LN_3][firstCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_39",
-                            "label": "_Contact_Wait_39",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done14",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_LN_3][firstCont][1] != startContactCount && contacts[KH_LN_3][firstCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "done14",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_40",
-                    "label": "_Wait_Done_40",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P41",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[14] = STRAIGHT"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P41",
-                    "label": "_P41",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P42",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[2] = STRAIGHT"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P42",
-                    "label": "_P42",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P43",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[4] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P43",
-                    "label": "_P43",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T44",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_6] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T44",
-                    "label": "_T44",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T45",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_7] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T45",
-                    "label": "_T45",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T46",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_8] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T46",
-                    "label": "_T46",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T47",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_0] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T47",
-                    "label": "_T47",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T48",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_2] = 120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T48",
-                    "label": "Contact_wait_28",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_50",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_28",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init15",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_49",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_ST_2][firstCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_49",
-                            "label": "_Contact_Wait_49",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done16",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_ST_2][firstCont][1] != startContactCount && contacts[KH_ST_2][firstCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done16",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_50",
-                    "label": "_Wait_Done_50",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T51",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_2] = 45"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T51",
-                    "label": "Contact_wait_29",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_53",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_29",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init17",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_52",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_ST_2][secondCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_52",
-                            "label": "_Contact_Wait_52",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done18",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_ST_2][secondCont][1] != startContactCount && contacts[KH_ST_2][secondCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done18",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_P59",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "points[2] = STRAIGHT"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_53",
-                    "label": "_Wait_Done_53",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T54",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_2] = 0"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T54",
-                    "label": "_T54",
-                    "actions": [],
-                    "transitions": [],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": true,
-                    "isConnector": false,
-                    "regions": []
-                  }
-                ],
-                "variables": []
-              },
-              {
-                "id": "_P30",
-                "label": "",
-                "states": [
-                  {
-                    "id": "init19",
-                    "label": "init",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P55",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[2] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": true,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P55",
-                    "label": "_P55",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P56",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[1] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P56",
-                    "label": "_P56",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P57",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[14] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P57",
-                    "label": "_P57",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_TW58",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "clk",
-                        "type": "float",
-                        "initialValue": "0.0",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "_TW31",
-                        "label": "TimeWait_1",
-                        "states": [
-                          {
-                            "id": "init20",
-                            "label": "init",
-                            "actions": [
-                              {
-                                "type": "during",
-                                "isImmediate": false,
-                                "action": "clk += deltaT"
-                              },
-                              {
-                                "type": "during",
-                                "isImmediate": true,
-                                "guard": "clk < 1000.0",
-                                "action": "sleepT min= 1000.0 - clk"
-                              }
-                            ],
-                            "transitions": [
-                              {
-                                "targetID": "done21",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "clk >= 1000"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done21",
-                            "label": "done",
-                            "actions": [
-                              {
-                                "type": "during",
-                                "isImmediate": false,
-                                "action": "clk += deltaT"
-                              }
-                            ],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_TW58",
-                    "label": "_TW58",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T59",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_4] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T59",
-                    "label": "_T59",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T60",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_0] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T60",
-                    "label": "_T60",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T61",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_8] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T61",
-                    "label": "_T61",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T62",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_7] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T62",
-                    "label": "_T62",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T63",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_5] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T63",
-                    "label": "_T63",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T64",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_3] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T64",
-                    "label": "Contact_wait_32",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_66",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_32",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init22",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_65",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_LN_3][secondCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_65",
-                            "label": "_Contact_Wait_65",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done23",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_LN_3][secondCont][1] != startContactCount && contacts[KH_LN_3][secondCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "done23",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_66",
-                    "label": "_Wait_Done_66",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T67",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_3] = -45"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T67",
-                    "label": "Contact_wait_33",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_69",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_33",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init24",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_68",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_LN_3][firstCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_68",
-                            "label": "_Contact_Wait_68",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done25",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_LN_3][firstCont][1] != startContactCount && contacts[KH_LN_3][firstCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "done25",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_T77",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "trackSpeeds[KH_LN_1] = -120"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_69",
-                    "label": "_Wait_Done_69",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T70",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_3] = 0"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T70",
-                    "label": "Contact_wait_34",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_72",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_34",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init26",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_71",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_LN_6][secondCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_71",
-                            "label": "_Contact_Wait_71",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done27",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_LN_6][secondCont][1] != startContactCount && contacts[KH_LN_6][secondCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done27",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_T80",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "trackSpeeds[KH_ST_4] = -120"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_72",
-                    "label": "_Wait_Done_72",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P73",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[15] = STRAIGHT"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P73",
-                    "label": "_P73",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P74",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[7] = STRAIGHT"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P74",
-                    "label": "_P74",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_P75",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "points[5] = BRANCH"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_P75",
-                    "label": "_P75",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T76",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_3] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T76",
-                    "label": "_T76",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T77",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_2] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T77",
-                    "label": "_T77",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T78",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_1] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T78",
-                    "label": "_T78",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T79",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_LN_0] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T79",
-                    "label": "_T79",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T80",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_6] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T80",
-                    "label": "_T80",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T81",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_4] = -120"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T81",
-                    "label": "Contact_wait_35",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_83",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_35",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init28",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_82",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_ST_4][secondCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": true,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_82",
-                            "label": "_Contact_Wait_82",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done29",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_ST_4][secondCont][1] != startContactCount && contacts[KH_ST_4][secondCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done29",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_83",
-                    "label": "_Wait_Done_83",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T84",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_4] = -45"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T84",
-                    "label": "Contact_wait_36",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_Wait_Done_86",
-                        "isImmediate": false,
-                        "preemption": "termination",
-                        "history": false
-                      }
-                    ],
-                    "variables": [
-                      {
-                        "id": "startContactCount",
-                        "type": "int",
-                        "isInput": false,
-                        "isOutput": false,
-                        "isConst": false,
-                        "cardinalities": []
-                      }
-                    ],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": false,
-                    "regions": [
-                      {
-                        "id": "Contact_wait_36",
-                        "label": "",
-                        "states": [
-                          {
-                            "id": "init30",
-                            "label": "init",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "_Contact_Wait_85",
-                                "isImmediate": true,
-                                "preemption": "weak",
-                                "history": false,
-                                "action": "startContactCount = contacts[KH_ST_4][firstCont][1]"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": true,
-                            "regions": []
-                          },
-                          {
-                            "id": "_Contact_Wait_85",
-                            "label": "_Contact_Wait_85",
-                            "actions": [],
-                            "transitions": [
-                              {
-                                "targetID": "done31",
-                                "isImmediate": false,
-                                "preemption": "weak",
-                                "history": false,
-                                "guard": "contacts[KH_ST_4][firstCont][1] != startContactCount && contacts[KH_ST_4][firstCont][1] % 2 == 1"
-                              }
-                            ],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": false,
-                            "isConnector": false,
-                            "regions": []
-                          },
-                          {
-                            "id": "done31",
-                            "label": "done",
-                            "actions": [],
-                            "transitions": [],
-                            "variables": [],
-                            "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
-                            "regions": []
-                          }
-                        ],
-                        "variables": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "_Wait_Done_86",
-                    "label": "_Wait_Done_86",
-                    "actions": [],
-                    "transitions": [
-                      {
-                        "targetID": "_T87",
-                        "isImmediate": true,
-                        "preemption": "weak",
-                        "history": false,
-                        "action": "trackSpeeds[KH_ST_4] = 0"
-                      }
-                    ],
-                    "variables": [],
-                    "isInitial": false,
-                    "isFinal": false,
-                    "isConnector": true,
-                    "regions": []
-                  },
-                  {
-                    "id": "_T87",
-                    "label": "_T87",
-                    "actions": [],
                     "transitions": [],
                     "variables": [],
                     "isInitial": false,
@@ -3090,8 +702,264 @@
             ]
           },
           {
-            "id": "_P88",
-            "label": "Done",
+            "id": "_TW1",
+            "label": "_TW1",
+            "actions": [],
+            "transitions": [
+              {
+                "targetID": "_Crossing2",
+                "isImmediate": true,
+                "preemption": "weak",
+                "history": false,
+                "action": "closeGate = false"
+              }
+            ],
+            "variables": [],
+            "isInitial": false,
+            "isFinal": false,
+            "isConnector": true,
+            "regions": []
+          },
+          {
+            "id": "_Crossing2",
+            "label": "_Crossing2",
+            "actions": [
+              {
+                "type": "during",
+                "isImmediate": false,
+                "action": "clk += deltaT"
+              }
+            ],
+            "transitions": [
+              {
+                "targetID": "_TW3",
+                "isImmediate": false,
+                "preemption": "termination",
+                "history": false
+              }
+            ],
+            "variables": [
+              {
+                "id": "clk",
+                "type": "float",
+                "initialValue": "0.0",
+                "isInput": false,
+                "isOutput": false,
+                "isConst": false,
+                "cardinalities": []
+              }
+            ],
+            "isInitial": false,
+            "isFinal": false,
+            "isConnector": false,
+            "regions": [
+              {
+                "id": "_TW60",
+                "label": "TimeWait_10",
+                "states": [
+                  {
+                    "id": "init1",
+                    "label": "init",
+                    "actions": [
+                      {
+                        "type": "during",
+                        "isImmediate": false,
+                        "action": "clk += deltaT"
+                      },
+                      {
+                        "type": "during",
+                        "isImmediate": true,
+                        "guard": "clk < 10000.0",
+                        "action": "sleepT min= 10000.0 - clk"
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "targetID": "done2",
+                        "isImmediate": false,
+                        "preemption": "weak",
+                        "history": false,
+                        "guard": "clk >= 10000"
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": true,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": []
+                  },
+                  {
+                    "id": "done2",
+                    "label": "done",
+                    "actions": [
+                      {
+                        "type": "during",
+                        "isImmediate": false,
+                        "action": "clk += deltaT"
+                      }
+                    ],
+                    "transitions": [],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": true,
+                    "isConnector": false,
+                    "regions": []
+                  }
+                ],
+                "variables": []
+              }
+            ]
+          },
+          {
+            "id": "_TW3",
+            "label": "_TW3",
+            "actions": [],
+            "transitions": [
+              {
+                "targetID": "_MB4",
+                "isImmediate": true,
+                "preemption": "weak",
+                "history": false,
+                "action": "muteBell = true"
+              }
+            ],
+            "variables": [],
+            "isInitial": false,
+            "isFinal": false,
+            "isConnector": true,
+            "regions": []
+          },
+          {
+            "id": "_MB4",
+            "label": "_MB4",
+            "actions": [],
+            "transitions": [
+              {
+                "targetID": "_Crossing5",
+                "isImmediate": true,
+                "preemption": "weak",
+                "history": false,
+                "action": "closeGate = true"
+              }
+            ],
+            "variables": [],
+            "isInitial": false,
+            "isFinal": false,
+            "isConnector": true,
+            "regions": []
+          },
+          {
+            "id": "_Crossing5",
+            "label": "_Crossing5",
+            "actions": [
+              {
+                "type": "during",
+                "isImmediate": false,
+                "action": "clk += deltaT"
+              }
+            ],
+            "transitions": [
+              {
+                "targetID": "_TW6",
+                "isImmediate": false,
+                "preemption": "termination",
+                "history": false
+              }
+            ],
+            "variables": [
+              {
+                "id": "clk",
+                "type": "float",
+                "initialValue": "0.0",
+                "isInput": false,
+                "isOutput": false,
+                "isConst": false,
+                "cardinalities": []
+              }
+            ],
+            "isInitial": false,
+            "isFinal": false,
+            "isConnector": false,
+            "regions": [
+              {
+                "id": "_TW61",
+                "label": "TimeWait_20",
+                "states": [
+                  {
+                    "id": "init3",
+                    "label": "init",
+                    "actions": [
+                      {
+                        "type": "during",
+                        "isImmediate": false,
+                        "action": "clk += deltaT"
+                      },
+                      {
+                        "type": "during",
+                        "isImmediate": true,
+                        "guard": "clk < 20000.0",
+                        "action": "sleepT min= 20000.0 - clk"
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "targetID": "done4",
+                        "isImmediate": false,
+                        "preemption": "weak",
+                        "history": false,
+                        "guard": "clk >= 20000"
+                      }
+                    ],
+                    "variables": [],
+                    "isInitial": true,
+                    "isFinal": false,
+                    "isConnector": false,
+                    "regions": []
+                  },
+                  {
+                    "id": "done4",
+                    "label": "done",
+                    "actions": [
+                      {
+                        "type": "during",
+                        "isImmediate": false,
+                        "action": "clk += deltaT"
+                      }
+                    ],
+                    "transitions": [],
+                    "variables": [],
+                    "isInitial": false,
+                    "isFinal": true,
+                    "isConnector": false,
+                    "regions": []
+                  }
+                ],
+                "variables": []
+              }
+            ]
+          },
+          {
+            "id": "_TW6",
+            "label": "_TW6",
+            "actions": [],
+            "transitions": [
+              {
+                "targetID": "_Crossing7",
+                "isImmediate": true,
+                "preemption": "weak",
+                "history": false,
+                "action": "closeGate = false"
+              }
+            ],
+            "variables": [],
+            "isInitial": false,
+            "isFinal": false,
+            "isConnector": true,
+            "regions": []
+          },
+          {
+            "id": "_Crossing7",
+            "label": "done",
             "actions": [
               {
                 "type": "during",
