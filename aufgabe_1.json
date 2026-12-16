@@ -1164,7 +1164,7 @@
                       }
                     ],
                     "variables": [],
-                    "isInitial": false,
+                    "isInitial": true,
                     "isFinal": false,
                     "isConnector": true,
                     "regions": []
@@ -1526,7 +1526,7 @@
                             "variables": [],
                             "isInitial": false,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {
@@ -1711,9 +1711,9 @@
                               }
                             ],
                             "variables": [],
-                            "isInitial": true,
+                            "isInitial": false,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {
@@ -1732,7 +1732,7 @@
                             "variables": [],
                             "isInitial": false,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {
@@ -1947,9 +1947,9 @@
                               }
                             ],
                             "variables": [],
-                            "isInitial": true,
+                            "isInitial": false,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {
@@ -2078,11 +2078,19 @@
                             "id": "done18",
                             "label": "done",
                             "actions": [],
-                            "transitions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_P59",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "points[2] = STRAIGHT"
+                              }
+                            ],
                             "variables": [],
                             "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
+                            "isFinal": false,
+                            "isConnector": true,
                             "regions": []
                           }
                         ],
@@ -2447,7 +2455,7 @@
                             "variables": [],
                             "isInitial": false,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {
@@ -2531,7 +2539,7 @@
                             "variables": [],
                             "isInitial": true,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {
@@ -2550,18 +2558,26 @@
                             "variables": [],
                             "isInitial": false,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {
                             "id": "done25",
                             "label": "done",
                             "actions": [],
-                            "transitions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_T77",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_LN_1] = -120"
+                              }
+                            ],
                             "variables": [],
                             "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
+                            "isFinal": false,
+                            "isConnector": true,
                             "regions": []
                           }
                         ],
@@ -2632,9 +2648,9 @@
                               }
                             ],
                             "variables": [],
-                            "isInitial": true,
+                            "isInitial": false,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {
@@ -2660,11 +2676,19 @@
                             "id": "done27",
                             "label": "done",
                             "actions": [],
-                            "transitions": [],
+                            "transitions": [
+                              {
+                                "targetID": "_T80",
+                                "isImmediate": true,
+                                "preemption": "weak",
+                                "history": false,
+                                "action": "trackSpeeds[KH_ST_4] = -120"
+                              }
+                            ],
                             "variables": [],
                             "isInitial": false,
-                            "isFinal": true,
-                            "isConnector": false,
+                            "isFinal": false,
+                            "isConnector": true,
                             "regions": []
                           }
                         ],
@@ -2990,9 +3014,9 @@
                               }
                             ],
                             "variables": [],
-                            "isInitial": true,
+                            "isInitial": false,
                             "isFinal": false,
-                            "isConnector": false,
+                            "isConnector": true,
                             "regions": []
                           },
                           {

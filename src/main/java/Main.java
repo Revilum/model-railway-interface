@@ -2,6 +2,7 @@ import obj.Config;
 import obj.Contact;
 import obj.Railway;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -84,6 +85,7 @@ public class Main {
                 for (int i = 0; i < controller.trackSpeeds.length; ++i) {
                     int speed = controller.trackSpeeds[i];
                     if (speed != oldTrackSpeeds[i]) {
+                        railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : (speed > 0 ? 1 : 2), Math.abs(speed));
                         railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : speed > 0 ? 1 : 2, Math.abs(speed));
                         oldTrackSpeeds[i] = controller.trackSpeeds[i];
                     }
@@ -101,6 +103,10 @@ public class Main {
                 }
 
                 if (controller.closeGate != oldCloseGate) {
+                    if (!controller.muteBell) {
+                      railwayManager.setBell("Bell_0", controller.closeGate);
+                    }
+                    railwayManager.setGate("Gate_0", controller.closeGate);
                     railwayManager.setBell("Bell_0", controller.closeGate);
                     if (!controller.muteBell) {
                         railwayManager.setGate("Gate_0", controller.closeGate);
@@ -124,5 +130,18 @@ public class Main {
 
         railwayManager.resetRailway();
         railwayManager.disconnect(true, true);
+
+        Runtime.getRuntime().addShutdownHook(new Thread()
+        {
+            @Override
+            public void run()
+            {
+                try {
+                    railwayManager.disconnect(true, true);
+                } catch (IOException e) {
+
+                }
+            }
+        });
     }
 }

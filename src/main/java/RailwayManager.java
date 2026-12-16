@@ -21,7 +21,7 @@ import obj.Contact;
 public class RailwayManager {
     private final StatusBuilder[] builders;
     private final HashMap<String, Integer> pointMap = new HashMap<>();
-    // since the socket protol thinks points, lights, gates and bells are the same, I'm gonna be lazy and also mix them together for the railway object to rpi mapping.
+    // since the socket protocol thinks points, lights, gates and bells are the same, I'm gonna be lazy and also mix them together for the railway object to rpi mapping.
     //private final HashMap<String, Integer> lightMap = new HashMap<>();
     //private final HashMap<String, Integer> gateMap = new HashMap<>();
     //private final HashMap<String, Integer> bellMap = new HashMap<>();
