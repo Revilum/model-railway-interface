@@ -16,7 +16,7 @@ bash compile_sctx.sh /path/to/your/sctx/file.sctx
 mvn install
 ```
 
-You can find the compiled `.jar` in `target/interface-x.x-with-dependencies.jar`.
+You can find the compiled `.jar` in `target/interface.jar`.
 
 The executable jar uses `Main` as its default entrypoint. To build it with another entrypoint:
 ```bash
@@ -25,6 +25,9 @@ mvn install -Dmain.class=Cli
 
 ## How to build an SCChart for the model railway
 You need to reference the chart `charts/interface.sctx`. The chart defines all inputs/outputs that are being used to communicate with the model railway. We highly recommend to not modify this chart, but instead create a new chart that references the interface chart. Please name this chart `controller.sctx`, as right now KiCoOO doesn't support renaming charts.
+
+## Switch between simulation and real hardware
+Change the line `RailwayManager railwayManager = new RailwayManager(conf.simulationAddresses);` in `Main.java` or `Cli.java` to `RailwayManager railwayManager = new RailwayManager(conf.railwayAddresses);` to switch between simulation and real hardware. Then run `mvn install` again to rebuild the jar.
 
 ## Current architecture of the model railway
 `RailBlocks -> RailSL -> lean SCCharts -> java -> pyRailwayD -> Arduinos`

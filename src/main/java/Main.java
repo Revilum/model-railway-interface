@@ -2,6 +2,7 @@ import obj.Config;
 import obj.Contact;
 import obj.Railway;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,10 +30,14 @@ public class Main {
         int[] oldTrackSpeeds = controller.trackSpeeds;
         boolean oldCloseGate = controller.closeGate;
 
+        double lastTickTime = 0;
+
         // old* vars and controller should not have the same reference to the same output arrays.
         controller.reset();
 
         railwayManager.connect();
+        // initial immediate connector workaround.
+        controller.tick();
 
         while (!controller.isTerminated()) {
             try {
@@ -53,8 +58,14 @@ public class Main {
                     }
                 }
 
+                // time management
+                double currentTime = System.currentTimeMillis();
+                controller.deltaT = currentTime - lastTickTime;
+
                 // run controller
                 controller.tick();
+
+                lastTickTime = currentTime;
 
                 // store old output so we can only send the changes to the rpies.
                 for (int i = 0; i < controller.points.length; ++i) {
@@ -74,7 +85,8 @@ public class Main {
                 for (int i = 0; i < controller.trackSpeeds.length; ++i) {
                     int speed = controller.trackSpeeds[i];
                     if (speed != oldTrackSpeeds[i]) {
-                        railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : speed > 0 ? 1 : 2, speed);
+                        railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : (speed > 0 ? 1 : 2), Math.abs(speed));
+                        railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : speed > 0 ? 1 : 2, Math.abs(speed));
                         oldTrackSpeeds[i] = controller.trackSpeeds[i];
                     }
                 }
@@ -91,15 +103,21 @@ public class Main {
                 }
 
                 if (controller.closeGate != oldCloseGate) {
-                    railwayManager.setBell("Bell_0", controller.closeGate);
+                    if (!controller.muteBell) {
+                      railwayManager.setBell("Bell_0", controller.closeGate);
+                    }
                     railwayManager.setGate("Gate_0", controller.closeGate);
+                    railwayManager.setBell("Bell_0", controller.closeGate);
+                    if (!controller.muteBell) {
+                        railwayManager.setGate("Gate_0", controller.closeGate);
+                    }
                     railwayManager.setGate("Gate_1", controller.closeGate);
                 }
                 oldCloseGate = controller.closeGate;
 
                 // submit new railway State
                 railwayManager.setRailway(true);
-                Thread.sleep(Config.getConfig().sleepMs);
+                Thread.sleep(Math.min(Config.getConfig().sleepMs, (int)controller.sleepT));
 
             } catch (Exception e) {
                 System.err.println("FATAL ERROR: STOPPING RAILWAY");
@@ -112,5 +130,18 @@ public class Main {
 
         railwayManager.resetRailway();
         railwayManager.disconnect(true, true);
+
+        Runtime.getRuntime().addShutdownHook(new Thread()
+        {
+            @Override
+            public void run()
+            {
+                try {
+                    railwayManager.disconnect(true, true);
+                } catch (IOException e) {
+
+                }
+            }
+        });
     }
 }
