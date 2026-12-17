@@ -15,7 +15,7 @@ public class Main {
     static void main() throws Exception {
         Railway conf = Config.getConfig().railway;
         Interface controller = new Interface(false);
-        RailwayManager railwayManager = new RailwayManager(conf.railwayAddresses);
+        RailwayManager railwayManager = new RailwayManager(conf.simulationAddresses);
 
         HashMap<String, Integer> trackToIndexMap = new HashMap<>();
         for (int i = 0; i < conf.tracks.length; ++i) {
