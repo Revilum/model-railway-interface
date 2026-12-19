@@ -27,7 +27,7 @@ trap 'rm -f -- "$temporary_json"' EXIT
 for input_file in "$@"; do
   input_file="$(realpath -- "$input_file")"
   java -jar "$script_dir/kico.jar" \
-    -s de.cau.cs.kieler.sccharts.SCTXToJSON \
+    -s de.cau.cs.kieler.sccharts.extended.toJSON \
     -o "$temporary_json" \
     "$input_file"
   java -jar "$script_dir/KiCoOO/build/jar/kicooo.jar" \

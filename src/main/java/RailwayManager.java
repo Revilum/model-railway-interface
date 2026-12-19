@@ -98,14 +98,18 @@ public class RailwayManager {
         this.builders[i.intValue()].addBell(id, on);
     }
 
+    public void stopAllTrains() throws NameNotFoundException {
+        for (String trackId : this.trackMap.keySet()) {
+            setTrack(trackId, 0, 0);
+        }
+    }
+
     public void resetRailway() throws NameNotFoundException {
         for (String pointId : this.pointMap.keySet()) {
             setPoint(pointId, false);
         }
 
-        for (String trackId : this.trackMap.keySet()) {
-            setTrack(trackId, 0, 0);
-        }
+        this.stopAllTrains();
 
         for (String signalId : this.signalMap.keySet()) {
             Integer[] signals = this.signalMap.get(signalId);

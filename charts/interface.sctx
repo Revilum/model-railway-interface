@@ -1,6 +1,7 @@
-scchart interface {
+scchart controller {
 
-    //needed for timed automata. Doesn't work currently.
+    //needed for timed automata.
+    @ClocksUseSD // not sure why this annotation is needed. I wplease try removing it and see if the chart compiles
     clock clk
     // WARNING: This breaks RailSL probably
     const int DIR_NONE = 0
@@ -30,7 +31,10 @@ scchart interface {
     // TODO: RailSL stuff + maybe interface people will manage this
     output bool signals[48][2][3]  
 
-    output bool closeGate
+    output bool closeGates[2]
+    output bool ringBell
+
+    // if true this mutes the bell and ignores all ringBell calls.
     output bool muteBell
 
     // funny constants hahaha

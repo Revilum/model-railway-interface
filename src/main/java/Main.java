@@ -1,147 +1,160 @@
 import obj.Config;
-import obj.Contact;
 import obj.Railway;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.net.URISyntaxException;
+import java.net.UnknownHostException;
 
-import kieler_gen.Interface;
+import javax.naming.NameNotFoundException;
 
-public class Main {
-    static boolean eqColours(boolean[] c1, boolean[] c2) {
-        return c1[0] == c2[0] && c1[1] == c2[1] && c1[2] == c2[2];
-    }
-    static void main() throws Exception {
-        Railway conf = Config.getConfig().railway;
-        Interface controller = new Interface(false);
-        RailwayManager railwayManager = new RailwayManager(conf.simulationAddresses);
+public class Main implements Callbacks {
+    private RailwayManager railwayManager;
+    private Railway railway;
+    private boolean muteBell = false;
+    private ChartManager chartManager;
+    private boolean newChanges = false;
 
-        HashMap<String, Integer> trackToIndexMap = new HashMap<>();
-        for (int i = 0; i < conf.tracks.length; ++i) {
-            trackToIndexMap.putIfAbsent(conf.tracks[i], i);
+    Main(boolean useSimulation, boolean useTestTrack) throws UnknownHostException, IOException, URISyntaxException {
+        Config conf = Config.getConfig();
+        if (useTestTrack) {
+            this.railway = conf.testTrack;
+        } else {
+            this.railway = conf.railway;
+        }
+        if (useSimulation) {
+            this.railwayManager = new RailwayManager(railway.simulationAddresses);
+        } else {
+            this.railwayManager = new RailwayManager(railway.railwayAddresses);
         }
 
-        controller.reset();
+        this.chartManager = new ChartManager(this, this.railway);
+    }
 
-        boolean[][][] oldSignals = controller.signals;
-        boolean[] oldPoints = controller.points;
-        boolean[] oldLights = controller.lights;
-        int[] oldTrackSpeeds = controller.trackSpeeds;
-        boolean oldCloseGate = controller.closeGate;
+    private void run() throws IOException, InterruptedException {
+        this.railwayManager.connect();
 
-        double lastTickTime = 0;
+        do {
+            this.chartManager.setContacts(this.railwayManager.requestContacts());
+            this.chartManager.setContacts(null);
 
-        // old* vars and controller should not have the same reference to the same output arrays.
-        controller.reset();
+            long sleepT = this.chartManager.tick();
 
-        railwayManager.connect();
-        // initial immediate connector workaround.
-        controller.tick();
+            if (newChanges) {
+                this.railwayManager.setRailway(false); // TODO: investigate wether non-blocking send can cause problems.
+                this.newChanges = false;
+            }
 
-        while (!controller.isTerminated()) {
+            Thread.sleep(Math.min(Config.getConfig().sleepMs, sleepT));
+        } while (!this.chartManager.isTerminated());
+
+        this.railwayManager.disconnect(true, true);
+    }
+
+    static void main(String[] args) throws Exception {
+        boolean useSim = true;
+        boolean useRailway = true;
+        if (args.length > 1) {
+            useSim = args[1] == "simulation";
+        }
+
+        if (args.length > 2) {
+            useRailway = args[2] == "railway";
+        }
+
+        try {
+            Main program = new Main(useSim, useRailway);
+
+            Runtime.getRuntime().addShutdownHook(new Thread() {
+                @Override
+                public void run() {
+                    try {
+                        program.railwayManager.disconnect(true, true);
+                    } catch (IOException e) {
+
+                    }
+                }
+            });
+
             try {
-                // request new contact data for controller input
-                for (Map.Entry<String, Contact[]> entry : railwayManager.requestContacts().entrySet()) {
-                    Integer trackIndex = trackToIndexMap.get(entry.getKey());
-                    if (trackIndex == null) { // Track has no contacts
-                        continue;
-                    }
-                    int trackI = trackIndex;
-                    Contact[] contacts = entry.getValue();
-
-                    for (Contact contact : contacts) {
-                        if (contact != null) {
-                            controller.contacts[trackI][contact.number][0] = contact.type;
-                            controller.contacts[trackI][contact.number][1] = contact.count;
-                        }
-                    }
-                }
-
-                // time management
-                double currentTime = System.currentTimeMillis();
-                controller.deltaT = currentTime - lastTickTime;
-
-                // run controller
-                controller.tick();
-
-                lastTickTime = currentTime;
-
-                // store old output so we can only send the changes to the rpies.
-                for (int i = 0; i < controller.points.length; ++i) {
-                    if (controller.points[i] != oldPoints[i]) {
-                        railwayManager.setPoint("PNT_" + i, controller.points[i]);
-                        oldPoints[i] = controller.points[i];
-                    }
-                }
-
-                for (int i = 0; i < controller.lights.length; ++i) {
-                    if (controller.lights[i] != oldLights[i]) {
-                        railwayManager.setLight("L_" + i, controller.lights[i]);
-                        oldLights[i] = controller.lights[i];
-                    }
-                }
-
-                for (int i = 0; i < controller.trackSpeeds.length; ++i) {
-                    int speed = controller.trackSpeeds[i];
-                    if (speed != oldTrackSpeeds[i]) {
-                        railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : (speed > 0 ? 1 : 2), Math.abs(speed));
-                        railwayManager.setTrack(conf.tracks[i], speed == 0 ? 0 : speed > 0 ? 1 : 2, Math.abs(speed));
-                        oldTrackSpeeds[i] = controller.trackSpeeds[i];
-                    }
-                }
-
-                for (int i = 0; i < controller.signals.length; ++i) {
-                    boolean[][] trackSignals = controller.signals[i];
-                    for (int j = 0; j < trackSignals.length; ++j) {
-                        // if signal actually exists and the color has changed
-                        if (trackSignals[j] != null && !eqColours(trackSignals[j], oldSignals[i][j])) {
-                            railwayManager.setSignal(conf.tracks[i], j, trackSignals[j]);
-                            oldSignals[i][j] = trackSignals[j].clone();
-                        }
-                    }
-                }
-
-                if (controller.closeGate != oldCloseGate) {
-                    if (!controller.muteBell) {
-                      railwayManager.setBell("Bell_0", controller.closeGate);
-                    }
-                    railwayManager.setGate("Gate_0", controller.closeGate);
-                    railwayManager.setBell("Bell_0", controller.closeGate);
-                    if (!controller.muteBell) {
-                        railwayManager.setGate("Gate_0", controller.closeGate);
-                    }
-                    railwayManager.setGate("Gate_1", controller.closeGate);
-                }
-                oldCloseGate = controller.closeGate;
-
-                // submit new railway State
-                railwayManager.setRailway(true);
-                Thread.sleep(Math.min(Config.getConfig().sleepMs, (int)controller.sleepT));
-
+                program.run();
             } catch (Exception e) {
+                program.railwayManager.stopAllTrains();
+                program.railwayManager.setRailway(true);
                 System.err.println("FATAL ERROR: STOPPING RAILWAY");
                 System.err.println(e);
-                railwayManager.resetRailway();
-                railwayManager.setRailway(true);
             }
 
+        } catch (Exception e) {
+            System.err.println("FATAL ERROR: WHEN TRYING TO CONNECT TO RAILWAY");
+            System.err.println(e);
+        }
+    }
+
+    @Override
+    public void setPoint(int i, boolean branch) {
+        try {
+            this.railwayManager.setPoint("PNT_" + i, branch);
+            newChanges = true;
+        } catch (NameNotFoundException e) {
+            System.err.println(e);
         }
 
-        railwayManager.resetRailway();
-        railwayManager.disconnect(true, true);
+    }
 
-        Runtime.getRuntime().addShutdownHook(new Thread()
-        {
-            @Override
-            public void run()
-            {
-                try {
-                    railwayManager.disconnect(true, true);
-                } catch (IOException e) {
+    @Override
+    public void setLight(int i, boolean on) {
+        try {
+            this.railwayManager.setLight("L_" + i, on);
+            newChanges = true;
+        } catch (NameNotFoundException e) {
+            System.err.println(e);
+        }
+    }
 
-                }
+    @Override
+    public void setSpeed(int trackId, int speed) {
+        try {
+            railwayManager.setTrack(this.railway.tracks[trackId], speed == 0 ? 0 : speed > 0 ? 1 : 2, Math.abs(speed));
+            newChanges = true;
+        } catch (NameNotFoundException e) {
+            System.err.println(e);
+        }
+    }
+
+    @Override
+    public void setSignal(int trackId, int signalI, boolean[] color) {
+        try {
+            railwayManager.setSignal(this.railway.tracks[trackId], signalI, color);
+            newChanges = true;
+        } catch (NameNotFoundException e) {
+            System.err.println(e);
+        }
+    }
+
+    @Override
+    public void setGate(int i, boolean close) {
+        try {
+            this.railwayManager.setGate("Gate_" + i, close);
+            newChanges = true;
+        } catch (NameNotFoundException e) {
+            System.err.println(e);
+        }
+    }
+
+    @Override
+    public void ringBell(boolean on) {
+        if (!muteBell) {
+            try {
+                this.railwayManager.setBell("Bell_0", on);
+                newChanges = true;
+            } catch (NameNotFoundException e) {
+                System.err.println(e);
             }
-        });
+        }
+    }
+
+    @Override
+    public void muteBell(boolean mute) {
+        this.muteBell = mute;
     }
 }
