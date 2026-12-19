@@ -67,19 +67,18 @@ public class ChartManager {
 
     public void reset() {
         this.chart.reset();
+        this.lastTickTime = 0.0;
     }
 
     public int tick() {
-        double currentTime = System.currentTimeMillis();
+        double currentTime = System.nanoTime();
         if (this.lastTickTime == 0) {
             this.lastTickTime = currentTime;
         }
 
-        chart.deltaT = currentTime - this.lastTickTime;
+        chart.deltaT = (currentTime - this.lastTickTime) * 1e-6;
 
         this.chart.tick();
-
-        this.lastTickTime = System.currentTimeMillis();
 
         // store old output so we can only send the changes to the rpies.
         for (int i = 0; i < this.chart.points.length; ++i) {
@@ -133,6 +132,8 @@ public class ChartManager {
         if (this.chart.ringBell != this.oldRingBell) {
             this.callbacks.ringBell(this.chart.ringBell);
         }
+
+        this.lastTickTime = System.nanoTime();
 
         return (int) chart.sleepT;
     }
