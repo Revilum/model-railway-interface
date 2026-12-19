@@ -26,7 +26,10 @@ public class ChartManager {
             this.trackToIndexMap.putIfAbsent(railway.tracks[i], i);
         }
 
+        this.callbacks = callbacks;
+
         this.chart = new Controller(false);
+        this.chart.reset(); // generate output arrays in chart
 
         this.oldSignals = chart.signals;
         this.oldPoints = chart.points;

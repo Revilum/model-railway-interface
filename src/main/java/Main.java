@@ -35,7 +35,6 @@ public class Main implements Callbacks {
 
         do {
             this.chartManager.setContacts(this.railwayManager.requestContacts());
-            this.chartManager.setContacts(null);
 
             long sleepT = this.chartManager.tick();
 
@@ -52,17 +51,17 @@ public class Main implements Callbacks {
 
     static void main(String[] args) throws Exception {
         boolean useSim = true;
-        boolean useRailway = true;
+        boolean useTestTrack = false;
         if (args.length > 1) {
             useSim = args[1] == "simulation";
         }
 
         if (args.length > 2) {
-            useRailway = args[2] == "railway";
+            useTestTrack = args[2] == "testTrack";
         }
 
         try {
-            Main program = new Main(useSim, useRailway);
+            Main program = new Main(useSim, useTestTrack);
 
             Runtime.getRuntime().addShutdownHook(new Thread() {
                 @Override
@@ -81,12 +80,12 @@ public class Main implements Callbacks {
                 program.railwayManager.stopAllTrains();
                 program.railwayManager.setRailway(true);
                 System.err.println("FATAL ERROR: STOPPING RAILWAY");
-                System.err.println(e);
+                e.printStackTrace(System.err);
             }
 
         } catch (Exception e) {
             System.err.println("FATAL ERROR: WHEN TRYING TO CONNECT TO RAILWAY");
-            System.err.println(e);
+            e.printStackTrace(System.err);
         }
     }
 

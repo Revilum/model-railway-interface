@@ -24,10 +24,13 @@ mvn install -Dmain.class=Cli
 ```
 
 ## How to build an SCChart for the model railway
-You need to reference the chart `charts/interface.sctx`. The chart defines all inputs/outputs that are being used to communicate with the model railway. We highly recommend to not modify this chart, but instead create a new chart that references the interface chart. Please name this chart `controller.sctx`, as right now KiCoOO doesn't support renaming charts.
+A template for all required inputs/outputs can be found here `charts/interface.sctx`.
 
 ## Switch between simulation and real hardware
-Change the line `RailwayManager railwayManager = new RailwayManager(conf.simulationAddresses);` in `Main.java` or `Cli.java` to `RailwayManager railwayManager = new RailwayManager(conf.railwayAddresses);` to switch between simulation and real hardware. Then run `mvn install` again to rebuild the jar.
+For the `Main.java` you can simply run the `interface.jar` with the as `java -jar interface.jar simulation|hardware testTrack|railway`. The default is the simulation for the railway.
+
+For the `Cli.java` you can switch between simulation and real hardware by changing the line in the code.
+Change the line `RailwayManager railwayManager = new RailwayManager(conf.simulationAddresses);` in `Cli.java` to `RailwayManager railwayManager = new RailwayManager(conf.railwayAddresses);` to switch between simulation and real hardware.
 
 ## Current architecture of the model railway
 `RailBlocks -> RailSL -> lean SCCharts -> java -> pyRailwayD -> Arduinos`
