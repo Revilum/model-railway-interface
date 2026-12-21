@@ -4,15 +4,18 @@ import obj.Railway;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.UnknownHostException;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javax.naming.NameNotFoundException;
 
-public class Main implements Callbacks {
+public class Main extends TimerTask implements Callbacks {
     private RailwayManager railwayManager;
     private Railway railway;
     private boolean muteBell = false;
     private ChartManager chartManager;
     private boolean newChanges = false;
+    private Timer sleepTimer= new Timer();
 
     Main(boolean useSimulation, boolean useTestTrack) throws UnknownHostException, IOException, URISyntaxException {
         Config conf = Config.getConfig();
@@ -30,20 +33,44 @@ public class Main implements Callbacks {
         this.chartManager = new ChartManager(this, this.railway);
     }
 
-    private void run() throws IOException, InterruptedException {
+    private synchronized void tick() throws IOException {
+        long sleepT = this.chartManager.tick();
+
+        if (newChanges) {
+            this.railwayManager.setRailway(false); // TODO: investigate wether non-blocking send can cause problems.
+            this.newChanges = false;
+        }
+
+        this.sleepTimer.cancel();
+        this.sleepTimer.schedule(this, sleepT);
+    }
+
+    //method is only called by the timer.
+    @Override
+    public void run() {
+        try {
+            this.tick();
+        } catch (IOException e) {
+            try {
+                this.railwayManager.disconnect(true, true);
+            } catch (IOException e1) {
+                System.err.println("ERROR WHILE DISCONNECTING FROM THE RAILWAY");
+                System.err.println(e);
+            }
+            System.err.println("An error occured while sending a railway status.");
+            System.err.println(e);
+        }
+    }
+
+    private void execute() throws IOException, InterruptedException {
         this.railwayManager.connect();
 
         do {
             this.chartManager.setContacts(this.railwayManager.requestContacts());
 
-            long sleepT = this.chartManager.tick();
+            this.tick();
 
-            if (newChanges) {
-                this.railwayManager.setRailway(false); // TODO: investigate wether non-blocking send can cause problems.
-                this.newChanges = false;
-            }
-
-            Thread.sleep(Math.min(Config.getConfig().sleepMs, sleepT));
+            Thread.sleep(Config.getConfig().sleepMs);
         } while (!this.chartManager.isTerminated());
 
         this.railwayManager.disconnect(true, true);
@@ -75,7 +102,7 @@ public class Main implements Callbacks {
             });
 
             try {
-                program.run();
+                program.execute();
             } catch (Exception e) {
                 program.railwayManager.stopAllTrains();
                 program.railwayManager.setRailway(true);
